@@ -1,60 +1,60 @@
-# CCRM Usage Guide
+# CCRM System Operation Manual
 
-## Sample Commands
+## Command Reference Examples
 
-### Student Management
+### Student Profile Administration
 ```
-1. Add Student
-   - Required: Registration Number, Full Name, Email
-   Example: ADD-STUDENT S001 "John Doe" john.doe@example.com
+1. Register New Student
+   - Mandatory Fields: Student ID, Complete Name, Email Address
+   Example: CREATE-STUDENT S001 "John Doe" john.doe@example.com
 
-2. List Students
-   - List all: LIST-STUDENTS
-   - Filter by status: LIST-STUDENTS ACTIVE
+2. Display Student Records
+   - Complete listing: SHOW-STUDENTS
+   - Status-based filter: SHOW-STUDENTS ENROLLED
 
-3. Update Student
-   Example: UPDATE-STUDENT S001 EMAIL new.email@example.com
-```
-
-### Course Management
-```
-1. Add Course
-   Example: ADD-COURSE CS101 "Introduction to Programming" 3 FALL CS
-
-2. List Courses
-   - All courses: LIST-COURSES
-   - By department: LIST-COURSES CS
-   - By semester: LIST-COURSES FALL
+3. Modify Student Information
+   Example: EDIT-STUDENT S001 EMAIL updated.email@example.com
 ```
 
-### Enrollment
+### Academic Course Administration
 ```
-1. Enroll Student
-   Example: ENROLL S001 CS101
+1. Create Course Entry
+   Example: CREATE-COURSE CS101 "Programming Fundamentals" 3 FALL CS
 
-2. Record Grade
-   Example: RECORD-GRADE S001 CS101 A
-```
-
-## Sample Data Files
-
-### students.csv
-```
-regNo,fullName,email,status
-S001,John Doe,john.doe@example.com,ACTIVE
-S002,Jane Smith,jane.smith@example.com,ACTIVE
+2. Display Course Catalog
+   - Complete catalog: SHOW-COURSES
+   - Department filter: SHOW-COURSES CS
+   - Term filter: SHOW-COURSES FALL
 ```
 
-### courses.csv
+### Registration Management
 ```
-code,title,credits,instructor,semester,department
-CS101,Introduction to Programming,3,PROF001,FALL,CS
-CS102,Data Structures,4,PROF002,SPRING,CS
+1. Student Course Registration
+   Example: REGISTER S001 CS101
+
+2. Grade Entry
+   Example: ENTER-GRADE S001 CS101 A
 ```
 
-### enrollments.csv
+## Data File Format Examples
+
+### student_records.csv
 ```
-studentRegNo,courseCode,enrollmentDate,grade
+studentId,completeName,emailAddress,enrollmentStatus
+S001,John Doe,john.doe@example.com,ENROLLED
+S002,Jane Smith,jane.smith@example.com,ENROLLED
+```
+
+### course_catalog.csv
+```
+courseId,courseName,creditHours,faculty,academicTerm,dept
+CS101,Programming Fundamentals,3,PROF001,FALL,CS
+CS102,Advanced Data Structures,4,PROF002,SPRING,CS
+```
+
+### registration_records.csv
+```
+studentId,courseId,registrationDate,finalGrade
 S001,CS101,2023-09-01,A
 S002,CS101,2023-09-01,B+
 ```
